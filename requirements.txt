@@ -1,0 +1,7 @@
+# Python 3.10 or later. Everything else the tools import is standard library.
+openpyxl>=3.1
+pypdf>=4.0
+# Not installable with pip, found by shared/cv-render/build.py itself:
+#   pandoc                       (English CVs and all letters)
+#   Chrome, Chromium or Edge     (prints every PDF, headless)
+#   pdftoppm from poppler        (optional, page images for review)

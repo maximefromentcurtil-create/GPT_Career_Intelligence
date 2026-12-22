@@ -1,0 +1,36 @@
+@page { size: A4; margin: 20mm 20mm 18mm 20mm; }
+
+body {
+  font-family: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10.3pt;
+  line-height: 1.5;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+h1 {
+  font-size: 17pt;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin: 0 0 2px 0;
+  color: #12263f;
+  text-transform: uppercase;
+}
+
+h1 + p {
+  font-size: 9pt;
+  color: #4a5568;
+  margin: 0 0 12px 0;
+  padding-bottom: 8px;
+  border-bottom: 1.6px solid #12263f;
+}
+
+p { margin: 0 0 9px 0; text-align: justify; }
+
+strong { color: #12263f; }
+
+h1 + p + p,
+h1 + p + p + p,
+h1 + p + p + p + p { text-align: left; margin-bottom: 6px; }
+
+h1 + p + p + p + p + p { margin-top: 12px; margin-bottom: 12px; }

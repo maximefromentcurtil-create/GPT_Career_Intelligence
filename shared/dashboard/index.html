@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Job search | Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">J<span>.</span></span><span>Claude Jobs <small>/ JOB SEARCH</small></span></div>
+      <div class="top-actions"><span class="live-dot" aria-hidden="true"></span><span>Folder data</span><button id="refresh" class="icon-button" type="button" aria-label="Refresh data" title="Refresh data">↻</button></div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div><p class="eyebrow">APPLICATION TRACKER / OVERVIEW</p><h1 id="page-title">Job search,<br><em>at a glance.</em></h1><p class="intro-copy">A live view of the opportunities you are tracking and the applications you have sent.</p></div>
+        <div class="asof"><span>DATA AS OF</span><strong id="as-of">—</strong><small id="refreshed">Loading…</small></div>
+      </section>
+
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <section class="filter-panel" aria-label="Dashboard filters">
+        <div class="filter-heading"><span class="filter-icon" aria-hidden="true">⌁</span><strong>Explore the data</strong><button id="clear-filters" type="button" class="text-button">Clear filters</button></div>
+        <div class="filters">
+          <label>Captured <select id="period"><option value="all">All time</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label>
+          <label>Market <select id="market"><option value="all">All markets</option></select></label>
+          <label>Country <select id="country"><option value="all">All countries</option></select></label>
+          <label>Source <select id="source"><option value="all">All sources</option></select></label>
+        </div>
+        <p class="filter-note">Date filtering uses the date a posting was captured. All figures below follow these filters.</p>
+      </section>
+
+      <section class="metrics" aria-label="Key metrics">
+        <article class="metric"><span class="metric-label">Tracked opportunities</span><strong id="metric-tracked">—</strong><span class="metric-detail">Active pipeline + submitted</span><span class="metric-spark amber" aria-hidden="true"></span></article>
+        <article class="metric"><span class="metric-label">Applications sent</span><strong id="metric-sent">—</strong><span class="metric-detail" id="sent-detail">Confirmed submissions</span><span class="metric-spark coral" aria-hidden="true"></span></article>
+        <article class="metric"><span class="metric-label">In process</span><strong id="metric-process">—</strong><span class="metric-detail" id="process-detail">Current advanced statuses</span><span class="metric-spark blue" aria-hidden="true"></span></article>
+        <article class="metric"><span class="metric-label">Follow-ups due</span><strong id="metric-due">—</strong><span class="metric-detail">Today or earlier</span><span class="metric-spark green" aria-hidden="true"></span></article>
+      </section>
+
+      <div class="grid two">
+        <section class="panel" aria-labelledby="pipeline-title"><div class="panel-head"><div><p class="eyebrow">01 / CURRENT STATE</p><h2 id="pipeline-title">Pipeline</h2></div><span class="panel-hint">Tracker stages</span></div><div id="pipeline-bar" class="pipeline-bar" role="img" aria-label="Pipeline by stage"></div><div id="pipeline-list" class="pipeline-list"></div></section>
+        <section class="panel" aria-labelledby="outcomes-title"><div class="panel-head"><div><p class="eyebrow">02 / APPLICATIONS</p><h2 id="outcomes-title">Where things stand</h2></div><span class="panel-hint">Current status</span></div><div class="outcome-layout"><div class="donut-wrap"><div id="outcome-donut" class="donut" role="img" aria-label="Application statuses"><div class="donut-center"><strong id="donut-count">—</strong><span>sent</span></div></div></div><div id="outcome-list" class="outcome-list"></div></div></section>
+      </div>
+
+      <div class="grid two lower">
+        <section class="panel" aria-labelledby="activity-title"><div class="panel-head"><div><p class="eyebrow">03 / MOMENTUM</p><h2 id="activity-title">Activity over time</h2></div><span class="panel-hint">Last 6 months</span></div><div class="chart-legend"><span><i class="legend-dot capture"></i> Captured</span><span><i class="legend-dot applied"></i> Sent</span></div><div id="activity-chart" class="activity-chart" role="img" aria-label="Captured and sent jobs by month"></div></section>
+        <section class="panel" aria-labelledby="country-title"><div class="panel-head"><div><p class="eyebrow">04 / GEOGRAPHY</p><h2 id="country-title">By country</h2></div><span class="panel-hint">Tracked jobs</span></div><div id="country-list" class="country-list"></div></section>
+      </div>
+
+      <section class="panel attention" aria-labelledby="attention-title"><div class="panel-head"><div><p class="eyebrow">05 / NEXT STEPS</p><h2 id="attention-title">Follow-ups</h2></div><span id="attention-count" class="count-pill">0 due</span></div><div id="attention-list" class="attention-list"></div></section>
+
+      <section class="panel records" aria-labelledby="records-title"><div class="panel-head records-head"><div><p class="eyebrow">06 / ALL RECORDS</p><h2 id="records-title">Opportunities <span id="record-count" class="heading-count"></span></h2></div><div class="record-tools"><label class="search"><span class="sr-only">Search jobs</span><input id="search" type="search" placeholder="Search company or role…"></label><label class="sr-only" for="sort">Sort jobs</label><select id="sort" aria-label="Sort jobs"><option value="attention">Sort: attention first</option><option value="newest">Newest captured</option><option value="score">Highest match</option><option value="company">Company A–Z</option></select></div></div><div class="table-wrap"><table><thead><tr><th>Company / role</th><th>Stage</th><th>Match</th><th>Location</th><th>Captured</th><th>Next date</th></tr></thead><tbody id="records-body"></tbody></table></div><p id="records-empty" class="empty" hidden>No opportunities match these filters.</p></section>
+    </main>
+    <footer>Read-only dashboard · Based on the job folders that generate Applications Tracker.xlsx · <span id="footer-date"></span></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+
+@page { size:A4; margin:0; }
+* {box-sizing:border-box} body {margin:0; color:#303331; font-family:Arial,sans-serif; font-size:9.3pt; line-height:1.32; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+.page {width:210mm; min-height:297mm; padding:12mm 14mm; border-top:3mm solid #454a43}
+header {display:flex;align-items:center;gap:7mm;margin-bottom:5mm} header img{width:25mm;height:25mm;border-radius:50%;object-fit:cover}
+h1 {font-size:29pt;line-height:1.1;margin:0 0 2mm;font-weight:700} .subtitle{font-size:15pt;color:#545b51}
+h2 {font-size:10pt;line-height:1.2;text-transform:uppercase;border-bottom:0.3mm solid #b6beb1;padding-bottom:1.4mm;margin:0 0 2mm;color:#454a43}
+section {margin-bottom:3.5mm} p {margin:0 0 1.2mm} article{margin:0 0 3mm;break-inside:avoid} article:last-child{margin-bottom:0}
+.role,.degree {font-weight:bold;font-size:10pt} .meta{font-weight:bold;color:#545b51} .skills{font-size:8.7pt;color:#545b51} .date{color:#545b51}
+.single .contacts p {display:inline} .single .contacts p:not(:last-child)::after{content:' | '}
+.single .contacts {padding:2.5mm 3mm;background:#f0f2ee;margin-bottom:4mm} .single .contacts h2{display:none}
+.single .education article{margin-bottom:2mm} .single .education p{display:inline} .single .education p:not(:last-child)::after{content:' | '}
+.single header img{width:21mm;height:21mm}.single header{margin-bottom:3mm}
+.single .contacts section{margin:0}.single section{margin-bottom:3mm}
+.single{font-size:9.3pt;line-height:1.25}.single article{margin-bottom:2.5mm}
+.single .page{padding:9mm 14mm}.single section{margin-bottom:2mm}.single p{margin-bottom:0.8mm}
+.multi .page{min-height:0;padding-bottom:0;page:multi}.multi h2{break-after:avoid}
+@page multi{margin:10mm 0}@page multi:first{margin-top:0}

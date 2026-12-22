@@ -1,0 +1,72 @@
+@page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.6pt;
+  line-height: 1.36;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+h1 {
+  font-size: 20pt;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  margin: 0 0 2px 0;
+  color: #12263f;
+  text-transform: uppercase;
+}
+
+h1 + p {
+  font-size: 9pt;
+  color: #4a5568;
+  margin: 0 0 7px 0;
+  padding-bottom: 7px;
+  border-bottom: 1.6px solid #12263f;
+}
+
+h1 + p + p {
+  margin: 0 0 10px 0;
+  font-size: 9.3pt;
+  color: #333;
+  text-align: justify;
+}
+
+h2 {
+  font-size: 9.6pt;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  font-weight: 700;
+  color: #12263f;
+  margin: 11px 0 5px 0;
+  padding-bottom: 2px;
+  border-bottom: 0.8px solid #c3ccd8;
+  page-break-after: avoid;
+}
+
+p { margin: 0 0 3px 0; }
+
+h2 + p strong:first-child { font-size: 10pt; }
+
+ul {
+  margin: 3px 0 7px 0;
+  padding-left: 14px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+li {
+  margin-bottom: 1.5px;
+  padding-left: 1px;
+}
+
+strong { color: #12263f; }
+
+a { color: #12263f; text-decoration: none; }
+
+p + ul {
+  break-before: avoid;
+  page-break-before: avoid;
+}
