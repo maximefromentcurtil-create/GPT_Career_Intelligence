@@ -14,7 +14,7 @@ This is a **metrics file**. It holds counts, host names, token totals and
 failure classes.
 
 **It must never hold a list of jobs.** No job titles, no slugs, no posting URLs,
-no companies as candidates. `CLAUDE.md` bans parallel files that list jobs across
+no companies as candidates. `WORKFLOW.md` bans parallel files that list jobs across
 postings, and that ban is not softened here. What makes this file legal is the
 same thing that makes `error_log.md` legal: it records how a *process* behaved,
 never what a *posting* is, and nothing reads it to decide what to do with a job.

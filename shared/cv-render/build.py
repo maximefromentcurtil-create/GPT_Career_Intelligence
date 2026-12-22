@@ -10,7 +10,7 @@ Two external programs are needed, neither of them Python:
   pandoc     converts the markdown to an HTML fragment
   a Chromium Chrome or Edge, run headless, prints that HTML to A4 pages
 
-Both are located at runtime, so the same script works in the Claude cloud
+Both are located at runtime, so the same script works in the ChatGPT hosted
 container and on the Windows desktop. Nothing here is hardcoded to one machine.
 """
 

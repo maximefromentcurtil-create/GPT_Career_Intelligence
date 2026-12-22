@@ -22,7 +22,7 @@ contracts = load_module(
 )
 
 
-class ClaudeContractTests(unittest.TestCase):
+class WorkflowContractTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = pathlib.Path(self.tmp.name)
@@ -33,7 +33,7 @@ class ClaudeContractTests(unittest.TestCase):
 
     def check(self, required, obsolete):
         errors: list[str] = []
-        contracts.check_claude_contracts(errors, self.root, required, obsolete)
+        contracts.check_workflow_strings(errors, self.root, required, obsolete)
         return errors
 
     def test_missing_file_is_a_fail_line_not_a_crash(self):

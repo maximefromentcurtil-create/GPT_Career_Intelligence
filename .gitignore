@@ -1,8 +1,9 @@
-# Working copies, fetch cache and render scratch: never job data.
+# Working copies, fetch cache and render scratch.
 tmp/
-# Python bytecode.
 __pycache__/
 *.pyc
-# Per-machine Claude Code settings and worktrees.
-.claude/settings.local.json
-.claude/worktrees/
+.venv/
+.env
+.env.*
+.codex/config.local.toml
+.DS_Store

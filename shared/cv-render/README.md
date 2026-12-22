@@ -28,7 +28,7 @@ French builds do not require pandoc. They reject malformed source, page overflow
 and missing source text before replacing their requested output. Render to a
 review path first; inspect the page and reading order and obtain approval before
 installing a replacement canonical PDF. See
-`.claude/skills/tailor-cv/references/cv-fr.md`.
+`.agents/skills/tailor-cv/references/cv-fr.md`.
 
 Input, stylesheet and output paths are resolved absolutely. Rendering happens
 to a unique candidate beside the requested output; only a valid `%PDF-` file is

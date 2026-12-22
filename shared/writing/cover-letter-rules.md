@@ -258,7 +258,7 @@ existing typography. Cut text instead of shrinking the font or margins.
    `python shared/tools/check_letter_style.py <letter.md>`,
    adding `--job-dir data/jobs/<slug>` for a candidate in a review directory,
    and fix every FAIL. Then have a fresh reader apply
-   [the letter review checklist](letter-review.md). In Claude, dispatch the
+   [the letter review checklist](letter-review.md). When independent read-only review is available, dispatch the
    `letter-reviewer` agent with the letter path, the market, the company name,
    the brief's `## Letter argument` section copied into the dispatch as
    `argument` (the reviewer needs nothing else from the brief, which is up to

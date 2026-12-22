@@ -44,11 +44,26 @@ LONG_TEXT = (
 
 
 def chrome_available() -> bool:
+    """Probe an actual browser binary by printing a tiny local page."""
     try:
-        build.find_chrome()
-    except SystemExit:
+        chrome = build.find_chrome()
+        with tempfile.TemporaryDirectory() as tmp:
+            out = pathlib.Path(tmp) / "probe.pdf"
+            result = subprocess.run(
+                [chrome, "--headless", "--disable-gpu", "--no-sandbox",
+                 f"--print-to-pdf={out}", "data:text/html,<h1>Probe</h1>"],
+                capture_output=True, timeout=30, check=False,
+            )
+            return result.returncode == 0 and out.is_file() and out.read_bytes()[:5] == b"%PDF-"
+    except (SystemExit, OSError, subprocess.TimeoutExpired):
         return False
-    return True
+
+
+CHROME_AVAILABLE = chrome_available()
+if os.environ.get("CI_REQUIRE_BROWSER") == "1" and not CHROME_AVAILABLE:
+    raise RuntimeError("CI_REQUIRE_BROWSER=1 but Chromium cannot render a probe PDF")
+
+requires_chrome = unittest.skipUnless(CHROME_AVAILABLE, "requires working local Chromium")
 
 
 def print_with_chrome(url: str, out: pathlib.Path) -> None:
@@ -96,7 +111,6 @@ class ProblemsTests(unittest.TestCase):
         self.assertEqual(snap.snapshot_problems(text, "Ingenieur systemes embarques"), [])
 
 
-@unittest.skipUnless(chrome_available(), "needs Chrome")
 class CliTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -122,17 +136,20 @@ class CliTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    @requires_chrome
     def test_cli_writes_posting_pdf_from_local_html(self):
         code, out = run([str(self.job), "--url", self.page.as_uri()])
         self.assertEqual(code, 0, out)
         self.assertEqual(self.target.read_bytes()[:5], b"%PDF-")
 
+    @requires_chrome
     def test_cli_shell_page_writes_nothing(self):
         code, out = run([str(self.job), "--url", self.shell.as_uri()])
         self.assertEqual(code, 1, out)
         self.assertFalse(self.target.exists())
         self.assertEqual(sorted(p.name for p in self.job.iterdir()), ["posting.md"])
 
+    @requires_chrome
     def test_cli_refuses_existing_snapshot(self):
         self.target.write_bytes(b"%PDF-old")
         code, out = run([str(self.job), "--url", self.page.as_uri()])
@@ -142,6 +159,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0, out)
         self.assertNotEqual(self.target.read_bytes(), b"%PDF-old")
 
+    @requires_chrome
     def test_cli_from_pdf_installs_despite_problems(self):
         # The user's own "Save as PDF" of a page the checks would refuse.
         made = pathlib.Path(self.tmp.name) / "saved.pdf"
@@ -151,6 +169,7 @@ class CliTests(unittest.TestCase):
         self.assertIn("warning:", out)
         self.assertEqual(self.target.read_bytes(), made.read_bytes())
 
+    @requires_chrome
     def test_cli_refusal_prints_on_a_cp1252_console(self):
         # A refused page's text is echoed; a Windows console must not crash on it.
         self.shell.write_text(
@@ -169,6 +188,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn(b"refused:", result.stdout)
 
+    @requires_chrome
     def test_cli_header_and_footer_do_not_satisfy_the_checks(self):
         # A shell whose URL and <title> carry the role, with a long cookie
         # banner: the printed header and footer must not count as the page.
@@ -187,6 +207,7 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 1, out)
         self.assertFalse(self.target.exists())
 
+    @requires_chrome
     def test_cli_existing_snapshot_exits_3_for_from_pdf_too(self):
         self.target.write_bytes(b"%PDF-old")
         made = pathlib.Path(self.tmp.name) / "saved.pdf"
@@ -215,12 +236,14 @@ class CliTests(unittest.TestCase):
         self.assertIn("timed out", out)
         self.assertEqual(sorted(p.name for p in self.job.iterdir()), ["posting.md"])
 
+    @requires_chrome
     def test_cli_reports_the_iso_date(self):
         # The footer date is en-US; the ISO date is what the report records.
         code, out = run([str(self.job), "--url", self.page.as_uri()])
         self.assertEqual(code, 0, out)
         self.assertIn(datetime.date.today().isoformat(), out)
 
+    @requires_chrome
     def test_chrome_never_writes_into_the_job_folder(self):
         outputs = []
         real = snap._print_page
@@ -236,6 +259,7 @@ class CliTests(unittest.TestCase):
         for path in outputs:
             self.assertNotEqual(path.parent, self.job.resolve())
 
+    @requires_chrome
     def test_cli_from_pdf_onto_itself_is_a_no_op(self):
         print_with_chrome(self.page.as_uri(), self.target)
         before = self.target.read_bytes()

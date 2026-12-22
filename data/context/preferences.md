@@ -107,3 +107,14 @@ your countries, and ATS boards of employers you follow. Check each against
   letter. Keep unsupported claims out, but discuss a gap only when the
   application asks directly or you explicitly request it.
 - <any other standing instruction for how your applications should read>
+
+## Availability and opportunity types (optional)
+
+- Earliest start, latest end, minimum/maximum length: <dates and duration>
+- Fixed commitments or exam periods: <windows; no sensitive details needed>
+- Opportunity types: <internship, fellowship, graduate role, research placement, parliamentary role, spontaneous application>
+- Accessibility preferences: <e.g. clear student eligibility, straightforward application, local office>
+
+Only explicitly stated impossible availability is a hard exclusion. Where a date
+or duration is missing, mark it unknown. Accessibility describes publicly
+observable application routes and requirements, not numerical acceptance odds.

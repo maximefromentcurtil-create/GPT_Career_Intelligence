@@ -1,6 +1,6 @@
 """Fetch the text of job postings verbatim, and list an ATS board, without a model.
 
-WebFetch passes every page through a summarising model, so a capture written
+web fetch passes every page through a summarising model, so a capture written
 from it is part paraphrase, and a client-rendered page reads as nothing at
 all. This script reads the same pages deterministically: the public JSON API
 where the ATS has one (Ashby, Greenhouse, Lever, SmartRecruiters, Workday

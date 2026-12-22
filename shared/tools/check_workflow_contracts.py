@@ -11,15 +11,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 # Strings the skills, the agents and shared/ must carry, or must no longer
 # carry. Each one is a rule some instruction depends on.
-CLAUDE_REQUIRED: dict[str, tuple[str, ...]] = {
-    ".claude/skills/tailor-cv/SKILL.md": (
+WORKFLOW_REQUIRED: dict[str, tuple[str, ...]] = {
+    ".agents/skills/tailor-cv/SKILL.md": (
         "There is no design-tool step",
         "Re-read `cv.md` from disk",
         "cannot tell what changed",
         "refresh `cv.written.md`",
         "only before the first render",
     ),
-    ".claude/skills/tailor-cv/references/cv-en.md": ("<review-dir>/<Name>-CV.pdf",),
+    ".agents/skills/tailor-cv/references/cv-en.md": ("<review-dir>/<Name>-CV.pdf",),
     "shared/writing/cover-letter-rules.md": (
         "Re-read the source from disk",
         ".first-draft.md",
@@ -29,42 +29,42 @@ CLAUDE_REQUIRED: dict[str, tuple[str, ...]] = {
         "refresh `cover-letter.written.md`",
         "only before the first render",
     ),
-    ".claude/skills/prepare-application/SKILL.md": ("## The role",),
-    ".claude/skills/submit-application/SKILL.md": ("snapshot_posting.py", "--from-pdf", "Exit 3", "ISO date"),
-    ".claude/CLAUDE.md": ("posting.pdf", "snapshot_posting.py", "> TEMPLATE:"),
+    ".agents/skills/prepare-application/SKILL.md": ("## The role",),
+    ".agents/skills/submit-application/SKILL.md": ("snapshot_posting.py", "--from-pdf", "Exit 3", "ISO date"),
+    "docs/WORKFLOW.md": ("posting.pdf", "snapshot_posting.py", "> TEMPLATE:"),
 }
 for _lessons_file in (
     "shared/writing/cover-letter-rules.md",
     "shared/writing/en-conventions.md",
     "shared/writing/fr-conventions.md",
-    ".claude/skills/tailor-cv/SKILL.md",
-    ".claude/skills/tailor-cv/references/cv-en.md",
-    ".claude/skills/tailor-cv/references/cv-fr.md",
+    ".agents/skills/tailor-cv/SKILL.md",
+    ".agents/skills/tailor-cv/references/cv-en.md",
+    ".agents/skills/tailor-cv/references/cv-fr.md",
 ):
-    CLAUDE_REQUIRED[_lessons_file] = CLAUDE_REQUIRED.get(_lessons_file, ()) + (
+    WORKFLOW_REQUIRED[_lessons_file] = WORKFLOW_REQUIRED.get(_lessons_file, ()) + (
         "Lessons from the user's edits",
     )
-CLAUDE_OBSOLETE: dict[str, tuple[str, ...]] = {
-    ".claude/skills/tailor-cv/SKILL.md": (
+WORKFLOW_OBSOLETE: dict[str, tuple[str, ...]] = {
+    ".agents/skills/tailor-cv/SKILL.md": (
         "copy the master",
         "approved transaction flow",
         "documented manual export",
         "re-export",
         "what it leads with (Step 7, points 1 and 3)",
     ),
-    ".claude/skills/prepare-application/SKILL.md": (
+    ".agents/skills/prepare-application/SKILL.md": (
         "or export a candidate",
         "and the section below it",
     ),
-    ".claude/CLAUDE.md": ("deterministic openpyxl and text transforms", "two-page target"),
+    "docs/WORKFLOW.md": ("deterministic openpyxl and text transforms", "two-page target"),
 }
 # CVs are one page by default in both markets.
 for _one_page_file in (
-    ".claude/skills/tailor-cv/SKILL.md",
-    ".claude/skills/tailor-cv/references/cv-en.md",
-    ".claude/skills/prepare-application/SKILL.md",
+    ".agents/skills/tailor-cv/SKILL.md",
+    ".agents/skills/tailor-cv/references/cv-en.md",
+    ".agents/skills/prepare-application/SKILL.md",
 ):
-    CLAUDE_OBSOLETE[_one_page_file] = CLAUDE_OBSOLETE.get(_one_page_file, ()) + (
+    WORKFLOW_OBSOLETE[_one_page_file] = WORKFLOW_OBSOLETE.get(_one_page_file, ()) + (
         "--kind cv-en --pages 2",
         "Keep every role",
         "EN targets two pages",
@@ -84,7 +84,7 @@ def read(errors: list[str], relative: str) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def check_claude_contracts(
+def check_workflow_strings(
     errors: list[str],
     root: pathlib.Path,
     required: dict[str, tuple[str, ...]],
@@ -93,12 +93,12 @@ def check_claude_contracts(
     for relative, strings in required.items():
         path = root / relative
         if not path.is_file():
-            fail(errors, f"Claude-side contract names a missing file: {relative}")
+            fail(errors, f"Workflow contract names a missing file: {relative}")
             continue
         text = path.read_text(encoding="utf-8")
         for s in strings:
             if s not in text:
-                fail(errors, f"Claude-side contract missing {s!r} in {relative}")
+                fail(errors, f"Workflow contract missing {s!r} in {relative}")
     for relative, strings in obsolete.items():
         path = root / relative
         if not path.is_file():
@@ -143,7 +143,7 @@ def check_cover_letter_contract(errors: list[str], root: pathlib.Path = ROOT):
         'letter-review.md',
     )
     paths = [shared / name for name in required]
-    wrapper = root / '.claude/skills/cover-letter/SKILL.md'
+    wrapper = root / '.agents/skills/cover-letter/SKILL.md'
     missing = [path for path in paths + [wrapper] if not path.is_file()]
     for path in missing:
         fail(errors, f'missing shared letter resource: {path}')
@@ -184,7 +184,7 @@ def check_cover_letter_contract(errors: list[str], root: pathlib.Path = ROOT):
         if len(blocks) < 7 or not blocks[0].startswith('# ') or not blocks[5].startswith(salutation):
             fail(errors, f'{market} template breaks positional header contract')
 
-    prep = (root / '.claude/skills/prepare-application/SKILL.md').read_text(encoding='utf-8')
+    prep = (root / '.agents/skills/prepare-application/SKILL.md').read_text(encoding='utf-8')
     if '## Letter argument' not in prep or 'shared/writing/cover-letter-rules.md' not in prep:
         fail(errors, 'preparation missing shared letter handoff')
 
@@ -201,31 +201,31 @@ def check_skills(errors: list[str], skills_root: pathlib.Path):
 
 def main() -> int:
     errors: list[str] = []
-    skills_root = ROOT / ".claude" / "skills"
+    skills_root = ROOT / ".agents" / "skills"
     check_cover_letter_contract(errors)
     check_skills(errors, skills_root)
 
     for relative, expected in (
-        (".claude/skills/prepare-application/SKILL.md", "This skill owns `screened -> tailored`"),
-        (".claude/skills/submit-application/SKILL.md", "This skill owns\n`tailored -> submitted`"),
+        (".agents/skills/prepare-application/SKILL.md", "This skill owns `screened -> tailored`"),
+        (".agents/skills/submit-application/SKILL.md", "This skill owns\n`tailored -> submitted`"),
     ):
         if expected not in read(errors, relative):
             fail(errors, f"missing ownership statement in {relative}")
 
     for relative in (
-        ".claude/agents/posting-checker-browser.md",
+        "docs/roles/posting-checker-browser.md",
         "shared/tools/append_capture_errors.py",
         "shared/tools/verify_application_pdf.py",
     ):
         if not (ROOT / relative).is_file():
             fail(errors, f"missing workflow file: {relative}")
 
-    if (ROOT / ".claude/agents/error-logger.md").exists():
-        fail(errors, "obsolete error-logger agent remains: .claude/agents/error-logger.md")
+    if (ROOT / "docs/roles/error-logger.md").exists():
+        fail(errors, "obsolete error-logger agent remains: docs/roles/error-logger.md")
     for relative in (
-        ".claude/CLAUDE.md", "data/logs/error_log.md",
-        ".claude/skills/sweep/SKILL.md",
-        ".claude/agents/references/capture-contract.md",
+        "docs/WORKFLOW.md", "data/logs/error_log.md",
+        ".agents/skills/sweep/SKILL.md",
+        "docs/roles/references/capture-contract.md",
     ):
         body = read(errors, relative)
         if body and ("append_capture_errors.py" not in body or "`error-logger`" in body):
@@ -241,7 +241,7 @@ def main() -> int:
             if phrase in lowered:
                 fail(errors, f'proactive-gap instruction "{phrase}" remains in {path}')
 
-    relative = ".claude/skills/tailor-cv/references/cv-fr.md"
+    relative = ".agents/skills/tailor-cv/references/cv-fr.md"
     text = read(errors, relative)
     # The French CV renders from the local fr.css template. An editing
     # contract for an outside design tool reappearing here is a regression.
@@ -259,12 +259,12 @@ def main() -> int:
             fail(errors, f'French local rendering contract missing {token!r} in {relative}')
 
     phase_contracts = {
-        ".claude/skills/prepare-application/SKILL.md": (
+        ".agents/skills/prepare-application/SKILL.md": (
             "It never submits, opens an",
             "posting-checker-browser",
             "stage: tailored",
         ),
-        ".claude/skills/submit-application/SKILL.md": (
+        ".agents/skills/submit-application/SKILL.md": (
             "`stage: tailored`",
             "`screened` returns to `prepare-application`",
             "stage: submitted",
@@ -277,18 +277,18 @@ def main() -> int:
             if text and required not in text:
                 fail(errors, f"phase contract missing {required!r} in {relative}")
 
-    if "retry=browser" not in read(errors, ".claude/agents/posting-checker.md"):
-        fail(errors, "web freshness retry signal missing from .claude/agents/posting-checker.md")
-    text = read(errors, ".claude/agents/posting-checker-browser.md")
+    if "retry=browser" not in read(errors, "docs/roles/posting-checker.md"):
+        fail(errors, "web freshness retry signal missing from docs/roles/posting-checker.md")
+    text = read(errors, "docs/roles/posting-checker-browser.md")
     for required in ("open: unknown", "stage: closed", "Never guess no"):
         if text and required not in text:
             fail(errors, f"browser freshness boundary missing {required!r} in posting-checker-browser.md")
 
-    manual = read(errors, ".claude/CLAUDE.md")
+    manual = read(errors, "docs/WORKFLOW.md")
     for item in ("prepare-application", "submit-application",
                  "<Name>-CV.pdf", "<Name>-Cover-Letter.pdf"):
         if manual and item not in manual:
-            fail(errors, f"CLAUDE.md does not mention {item}")
+            fail(errors, f"WORKFLOW.md does not mention {item}")
 
     secondary_tokens = (
         "-CV-" + "ATS.pdf",
@@ -296,7 +296,7 @@ def main() -> int:
         "fr-" + "ats.css",
         "ATS_SAFE_" + "REQUIRED",
     )
-    single_cv_files = [ROOT / ".claude" / "CLAUDE.md", ROOT / "shared/IMPROVEMENTS.md",
+    single_cv_files = [ROOT / "docs" / "WORKFLOW.md", ROOT / "shared/IMPROVEMENTS.md",
                        ROOT / "shared/cv-render/README.md"]
     single_cv_files.extend(skills_root.rglob("*.md"))
     for path in single_cv_files:
@@ -339,7 +339,7 @@ def main() -> int:
             if not any(found.startswith(heading) for found in headings):
                 fail(errors, f"machine-writing rules missing the {heading!r} heading in {path}")
 
-    check_claude_contracts(errors, ROOT, CLAUDE_REQUIRED, CLAUDE_OBSOLETE)
+    check_workflow_strings(errors, ROOT, WORKFLOW_REQUIRED, WORKFLOW_OBSOLETE)
 
     if errors:
         for error in errors:
